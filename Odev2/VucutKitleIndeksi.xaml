@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2.VucutKitleIndeksi"
+             Title="Vücut Kitle İndeksi">
+
+    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20" Padding="20">
+        <Image Source="vki.png" Aspect="AspectFit" MaximumHeightRequest="287" HorizontalOptions="Center"/>
+
+        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="25">
+            <!-- Kilo -->
+            <HorizontalStackLayout>
+                <Label Text="Kilo (kg):" VerticalOptions="Center" />
+                <Entry x:Name="KiloEntry" Placeholder="0" Keyboard="Numeric" TextChanged="KiloEntry_Degis"/>
+            </HorizontalStackLayout>
+
+            <!-- Boy -->
+            <HorizontalStackLayout>
+                <Label Text="Boy (cm):" VerticalOptions="Center" />
+                <Entry x:Name="BoyEntry" Placeholder="0" Keyboard="Numeric" TextChanged="BoyEntry_Degis"/>
+            </HorizontalStackLayout>
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+            <!-- Kilo Slider -->
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label Text="Kilo:" VerticalOptions="Center"/>
+                <Slider x:Name="KiloSlider" Minimum="1" Maximum="300" Value="1" WidthRequest="200" ValueChanged="Kilo_Slider"/>
+                <Label x:Name="KiloLabel" Text="1" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- Boy Slider -->
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label Text="Boy:" VerticalOptions="Center"/>
+                <Slider x:Name="BoySlider" Minimum="1" Maximum="300" Value="1" WidthRequest="200" ValueChanged="Boy_Slider"/>
+                <Label x:Name="BoyLabel" Text="1" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                <Label Text="VKİ: " />
+                <Label x:Name="vkiDegeri" Text="0.00" FontAttributes="Bold" />
+            </HorizontalStackLayout>
+            <Label x:Name="vkiDurumu" Text="" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold" TextColor="Red"/>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Odev2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Odev2"
+    Title="Odev2"
+    Shell.BackgroundColor="#CCA833"
+    Shell.TitleColor="#F2EEDC"
+    >
+
+    <ShellContent
+        Title="Ana Sayfa"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Icon="anasayfa_icon.png"
+        Route="MainPage" />
+    
+    <ShellContent
+        Title="Kredi Hesaplama"
+        ContentTemplate="{DataTemplate local:KrediHesaplama}"
+        Icon="kredi_icon.png"
+        Route="KrediHesaplama" />
+    
+    <ShellContent
+        Title="Vücut Kitle İndeksi"
+        ContentTemplate="{DataTemplate local:VucutKitleIndeksi}"
+        Icon="vki_icon.png"
+        Route="VucutKitleIndeksi" />
+    
+    <ShellContent
+        Title="Renk Seçimi"
+        ContentTemplate="{DataTemplate local:RenkSecimi}"
+        Icon="renk_icon.png"
+        Route="RenkSecimi" />
+
+</Shell>

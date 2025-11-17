@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2.RenkSecimi"
+             Title="Renk Seçimi">
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#CCA833" />
+        </Style>
+    </ContentPage.Resources>
+    
+    <Grid RowDefinitions="*, auto">
+        <BoxView x:Name="ColorPreviewBox" Grid.Row="0" BackgroundColor="Black" />
+
+        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="15">
+            <Grid RowDefinitions="auto, auto, auto" ColumnDefinitions="auto, *, 40" RowSpacing="10" ColumnSpacing="10">
+                <!-- Kırmızı Slider -->
+                <Label Text="Kırmızı Ton:" Grid.Row="0" Grid.Column="0" VerticalOptions="Center" TextColor="Red"/>
+                <Slider x:Name="KirmiziSlider" Grid.Row="0" Grid.Column="1" Minimum="0" Maximum="255" Value="0" MinimumTrackColor="Red" ValueChanged="Renk_Slider" />
+                <Label x:Name="KirmiziLabel" Text="0" Grid.Row="0" Grid.Column="2" VerticalOptions="Center" />
+                
+                <!-- Yeşil Slider -->
+                <Label Text="Yeşil Ton:" Grid.Row="1" Grid.Column="0" VerticalOptions="Center" TextColor="Green"/>
+                <Slider x:Name="YesilSlider" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="255" Value="0" MinimumTrackColor="Green" ValueChanged="Renk_Slider" />
+                <Label x:Name="YesilLabel" Text="0" Grid.Row="1" Grid.Column="2" VerticalOptions="Center" />
+                
+                <!-- Mavi Slider -->
+                <Label Text="Mavi Ton:" Grid.Row="2" Grid.Column="0" VerticalOptions="Center" TextColor="Blue"/>
+                <Slider x:Name="MaviSlider" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="255" Value="0" MinimumTrackColor="Blue" ValueChanged="Renk_Slider" />
+                <Label x:Name="MaviLabel" Text="0" Grid.Row="2" Grid.Column="2" VerticalOptions="Center" />
+            </Grid>
+
+            <Label x:Name="RenkKodu" Text="#000000" FontSize="40" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Button Text="Rengi Kopyala" Clicked="RenkKopyala"/>
+            <Button Text="Rastgele Renk" Clicked="RastgeleRenk"/>
+        </VerticalStackLayout>
+    </Grid>
+    
+    
+</ContentPage>

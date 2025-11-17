@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2.KrediHesaplama"
+             Title="Kredi Hesaplama">
+
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#CCA833" />
+        </Style>
+    </ContentPage.Resources>
+    
+    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20" Padding="20">
+        <!-- Kredi Türü -->
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Kredi Türü:" VerticalOptions="Center"/>
+            <Picker x:Name="KrediTuruPicker" WidthRequest="200">
+                <Picker.Items>
+                    <x:String>İhtiyaç Kredisi</x:String>
+                    <x:String>Konut Kredisi</x:String>
+                    <x:String>Taşıt Kredisi</x:String>
+                    <x:String>Ticari Kredisi</x:String>
+                </Picker.Items>
+            </Picker>
+        </HorizontalStackLayout>
+
+        <!-- Kredi Tutarı -->
+        <HorizontalStackLayout>
+            <Label Text="Kredi Tutarı (TL):" VerticalOptions="Center"/>
+            <Entry x:Name="KrediEntry" Placeholder="Kredi Tutarı" Keyboard="Numeric"/> 
+        </HorizontalStackLayout>
+        
+
+        <!-- Faiz Oranı -->
+        <HorizontalStackLayout>
+            <Label Text="Faiz Oranı (%):" VerticalOptions="Center"/>
+            <Entry x:Name="FaizEntry" Placeholder="Faiz Oranı (%)" Keyboard="Numeric"/>
+        </HorizontalStackLayout>
+
+        <!-- Vade -->
+        <HorizontalStackLayout>
+            <Label Text="Vade (Ay):" VerticalOptions="Center" />
+            <Entry x:Name="VadeEntry" Placeholder="Vade (Ay)" Keyboard="Numeric"/>
+        </HorizontalStackLayout>
+    
+        <!-- Vade Slider -->
+        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+            <Label Text="Vade (Ay):" VerticalOptions="Center"/>
+            <Slider x:Name="VadeSlider" Minimum="1" Maximum="60" Value="1" WidthRequest="200" ValueChanged="Vade_Slider"/>
+            <Label x:Name="VadeLabel" Text="1 Ay" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Hesapla Butonu -->
+        <Button Text="Hesapla" Clicked="Hesapla"/>
+
+        <!-- Sonuç -->
+        <Grid ColumnDefinitions="*,Auto" HorizontalOptions="Center">
+            <Label Grid.Column="0" Text="Aylık Taksit:" HorizontalOptions="End"/>
+            <Label Grid.Column="1" x:Name="AylikTaksitLabel" Text="0.00" FontAttributes="Bold" Margin="10,0,0,0"/>
+        </Grid>
+        <Grid ColumnDefinitions="*,Auto" HorizontalOptions="Center">
+            <Label Grid.Column="0" Text="Toplam Ödeme:" HorizontalOptions="End"/>
+            <Label Grid.Column="1" x:Name="ToplamOdemeLabel" Text="0.00" FontAttributes="Bold" Margin="10,0,0,0"/>
+        </Grid>
+        <Grid ColumnDefinitions="*,Auto" HorizontalOptions="Center">
+            <Label Grid.Column="0" Text="Toplam Faiz:" HorizontalOptions="End"/>
+            <Label Grid.Column="1" x:Name="ToplamFaizLabel" Text="0.00" FontAttributes="Bold" Margin="10,0,0,0"/>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
